@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Zip all lib folders (version 0.0.1)",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File .\\.vscode\\scripts\\create_all_zips.ps1 -version \"0.0.1\"",
+            "problemMatcher": []
+        },
+        {
+            "label": "Create release parts (custom)",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File .\\.vscode\\scripts\\create_core_zip.ps1 -folderName \"core\" -version \"0.0.1\"",
+            "problemMatcher": []
+        },
+        {
+            "label": "Create full release (auto increment)",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File .\\.vscode\\scripts\\create_full_release.ps1",
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean old releases (archive)",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File .\\.vscode\\scripts\\clean_old_releases_windows.ps1 -currentVersion \"0.0.1\"",
+            "problemMatcher": []
+        }
+    ]
+}
